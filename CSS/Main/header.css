@@ -1,0 +1,86 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+header {
+    width: 100%;
+    background-color: #14161D;
+}
+
+
+.navbar {
+    width: 100%;
+    border-radius: 0;
+    display: grid;
+    grid-template-rows: auto auto;
+    align-items: center;
+    background-color: #14161D;
+    row-gap: 1rem;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    padding-left: 2rem;
+    padding-right: 2rem;
+}
+
+
+
+
+#upgrid {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+#upgrid_left,
+#upgrid_right{
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    flex-wrap: wrap;
+    flex: 1;
+}
+
+#searchBar {
+    width: 20em;
+    max-width: 100%;
+}
+
+#searchBar input[type="search"] {
+    width: 100%;
+    padding: 0.4rem 0.8rem;
+    border-radius: 0.4rem;
+    border: none;
+    box-sizing: border-box;
+}
+
+
+
+
+#downgrid {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    width: 100%;
+    
+}
+
+#downgrid a {
+    padding-right: 6rem;
+}
+
+
+
+.navbar a {
+    color: #ffffff;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.navbar a:hover {
+    color: #3b82f6;
+}

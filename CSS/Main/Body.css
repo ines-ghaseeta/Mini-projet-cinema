@@ -1,0 +1,63 @@
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+:root{
+    background-color: #0B0B0D;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+main,
+section {
+    padding-left: 2rem;
+    padding-right: 2rem;
+}
+
+#Summary{
+    color: #ffffff;
+}
+
+
+.ligne_horinzontal{
+    border: none;
+    height: 0.125rem;
+    background-color: #FF1A12;
+    width: 100%;
+}
+
+
+.titres_blanc{
+    color: #ffffff;
+}
+
+.titres{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    color: #E10600;
+}
+
+.titres :last-child{
+    justify-self: end;
+}
+
+
+.button1{
+    background-color:  #E10600;
+    color: #ffffff;
+    border-radius: 20px;
+    border: none;
+    padding: 10px;
+    padding-top: 0px;
+    padding-bottom: 0px ;
+    font-size: 24px;
+    height: fit-content;
+    align-self: center;
+    cursor: pointer;
+}
