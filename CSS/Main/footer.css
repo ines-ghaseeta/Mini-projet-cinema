@@ -1,0 +1,52 @@
+#Upperfooter {
+    margin-top: 30px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-radius: 25px;
+    color: #ffffff;
+    background-color: #14161D;
+}
+
+#footerimage {
+    display: flex;
+    height: 100px;
+}
+
+
+
+.footer {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+
+
+    border-top: 2px solid white;
+    border-bottom: 2px solid white;
+    color: #ffffff;
+    background-color: #14161D;
+}
+
+
+
+
+
+
+/*Pour mon suscribe*/
+#suscribe {
+    text-align: center;
+    font-size: 25px;
+}
+
+#suscribe input {
+    font-size: 20px;
+}
+
+#suscribe button {
+    font-size: 25px;
+    background-color: #E10600;
+    color: #121929;
+    border-color: #E10600;
+    border-radius: 10px;
+}
+
+
+
