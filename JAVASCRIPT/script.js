@@ -191,3 +191,55 @@ async function initialiserFilms() {
 }
 
 initialiserFilms();
+
+
+
+
+const IDS_FILMS_TENDANCES_Grille = [
+    "tt0816692",  // Interstellar
+    "tt9362722",  // Spider-man : Across thr spider-Verse
+    "tt4154796",  // Avengers : endgame
+    "tt4495098",  // Gran Turismo
+    "tt6166392",  // Wonka
+    "tt2953050",  // Encanto
+    "tt7286456",  // Joker
+    "tt1745960",  // Top Gun: Maverick
+    "tt1630029",  // Avatar: The Way of Water
+];
+
+const sectionTendance = document.getElementById("films-tendances");
+function construireGrilleTendance(films){
+    sectionTendance.innerHTML = "";
+
+    films.forEach((film) =>{
+        const posterUrl = film.Poster !== "N/A" ? film.Poster : "../img/logo-titre.png"
+            sectionTendance.innerHTML += `
+            <article class="card-tendance">
+                <a href="movie.html?id=${film.imdbID}" class="cardtendance-link">
+                    <img src="${posterUrl}" alt="Affiche de ${film.Title}">
+                    <div class="cardtendance-info">
+                        <h3>${film.Title}</h3>
+                        <p class="cardtendance-year">${film.Year}</p>
+                    </div>
+                </a>
+            </article>
+        `;
+         
+    })
+}
+
+async function initialiserTendance() {
+    const tableau = [];
+    for (const id of IDS_FILMS_TENDANCES_Grille){
+    const filmCharge = await recupererFilm(id);
+    if (filmCharge !== null){
+        tableau.push(filmCharge);
+    }
+    
+    }
+
+    construireGrilleTendance(tableau)
+    
+}
+
+initialiserTendance()
