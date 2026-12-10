@@ -41,30 +41,30 @@ section {
     color: #ffffff;
 }
 
-.titres{
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+#titres{
+    display: flex;
+    justify-content: center;
     color: #E10600;
 }
 
-.titres :last-child{
-    justify-self: end;
+#titre1{
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    color: #E10600;
 }
-
 
 .button1{
-    background-color:  #E10600;
+    background-color: #E10600;
     color: #ffffff;
-    border-radius: 20px;
     border: none;
-    padding: 10px;
-    padding-top: 0px;
-    padding-bottom: 0px ;
-    font-size: 24px;
-    height: fit-content;
-    align-self: center;
+    border-radius: 20px;
+    padding: 0.45rem 1rem;
+    font-size: 0.95rem;
+    font-weight: 600;
     cursor: pointer;
 }
+
 
 
 

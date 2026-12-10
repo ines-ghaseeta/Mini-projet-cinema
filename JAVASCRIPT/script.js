@@ -2,6 +2,8 @@ const API_KEY = "da1b16ec";
 const track = document.getElementById("track");
 const dots = document.getElementById("dots");
 
+
+//ceci est pour les films de la semaine.
 const IDS_FILMS_TENDANCES = [
     "tt0418279",  // Transformers
     "tt2015381",  // Guardians of the Galaxy
@@ -194,7 +196,7 @@ initialiserFilms();
 
 
 
-
+//ceci sont pour les films en tendances
 const IDS_FILMS_TENDANCES_Grille = [
     "tt0816692",  // Interstellar
     "tt9362722",  // Spider-man : Across thr spider-Verse
@@ -243,3 +245,91 @@ async function initialiserTendance() {
 }
 
 initialiserTendance()
+
+
+
+//ceci sont tous les films 
+const IDS_TOUS_les_FILMS = [
+    "tt0418279",  // Transformers
+    "tt2015381",  // Guardians of the Galaxy
+    "tt15239678", // Dune: Part Two
+    "tt0111161",  // The Shawshank Redemption
+    "tt0468569",   // The Dark Knight
+    "tt0816692", // Interstellar
+    "tt9362722", // Spider-Man: Across the Spider-Verse
+    "tt4154796", // Avengers: Endgame
+    "tt4495098", // Gran Turismo
+    "tt6166392", // Wonka
+    "tt2953050", // Encanto
+    "tt7286456", // Joker
+    "tt1745960", // Top Gun: Maverick
+    "tt1630029", // Avatar: The Way of Water
+];
+
+//ceci sont les films a venir
+const IDS_Films_A_VENIR = [
+    "tt18412256", // Alien: Romulus
+    "tt29623480",  // The Wild Robot
+    "tt22022452",  //Inside Out 2
+    "tt4772188", //flow
+    "tt21823606" //A Real Pain
+];
+
+async function chargerNouveauGrid(listeId) {
+    sectionTendance.innerHTML = ""; //pour effacer tous les films display
+    const tableau= [];
+
+    for (const id of listeId){
+            const filmCharge = await recupererFilm(id);
+            if (filmCharge !== null){
+                tableau.push(filmCharge);
+            }
+    }
+    construireGrilleTendance(tableau);
+}
+
+// Au chargement :
+chargerNouveauGrid(IDS_TOUS_les_FILMS);
+
+// Sur les boutons :
+document.getElementById("btn-tous-films")?.addEventListener("click", () => {
+    chargerNouveauGrid(IDS_TOUS_les_FILMS);
+});
+
+document.getElementById("btn-a-venir")?.addEventListener("click", () => {
+    chargerNouveauGrid(IDS_Films_A_VENIR);
+});
+
+
+
+//pour changer de buttons quand on click sur un button E.g( si on click sur tous les films, ce button va devenir films tendances) et le texte aussi
+const NouveauTitre = document.querySelector("#titre1 h2")
+const ButtonTousLesFilms = document.getElementById("btn-tous-films");
+const buttonAVenir = document.getElementById("btn-a-venir");
+
+const TITRE_TENDANCES = '✨<span class="titres_blanc">🔥 FILMS </span> TENDANCES';
+const TITRE_TOUS_FILMS = '🎬<span class="titres_blanc"> TOUS LES </span> FILMS';
+const TITRE_A_VENIR = '🍿<span class="titres_blanc"> FILMS </span> À VENIR';
+
+function changerButton(button,texteActuelle,texteretour,listeActive,listeAVenir, NewTitre){
+    if (button.textContent === texteretour) {
+        button.textContent = texteActuelle;
+        if (NouveauTitre) NouveauTitre.innerHTML = TITRE_TENDANCES;
+        chargerNouveauGrid(listeAVenir);
+    } else {
+        // Sinon, on affiche la liste demandée et le bouton propose de revenir aux tendances
+        button.textContent = texteretour;
+        if (NouveauTitre) NouveauTitre.innerHTML = NewTitre
+        chargerNouveauGrid(listeActive);
+    }
+}
+
+ButtonTousLesFilms?.addEventListener("click", () =>{
+    if (buttonAVenir) buttonAVenir.textContent = "À venir";
+    changerButton(ButtonTousLesFilms,"Tous les films", "Films tendances", IDS_TOUS_les_FILMS, IDS_FILMS_TENDANCES_Grille,TITRE_TOUS_FILMS);
+});
+
+buttonAVenir?.addEventListener("click", () =>{
+    if (ButtonTousLesFilms) ButtonTousLesFilms.textContent= "Tous les films";
+    changerButton(buttonAVenir,"À venir", "Films tendances", IDS_Films_A_VENIR, IDS_FILMS_TENDANCES_Grille,TITRE_A_VENIR);
+});
