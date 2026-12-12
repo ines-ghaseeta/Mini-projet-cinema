@@ -1,0 +1,26 @@
+
+#barre_de_recherche {
+    color: black;
+    width: 20em;
+    max-width: 100%;
+}
+
+#rechercher {
+    width: 100%;
+    padding: 0.4rem 0.8rem;
+    border-radius: 0.4rem;
+    border: none;
+    box-sizing: border-box;
+}
+
+#message {
+
+}
+
+#resultat{
+
+}
+
+#bouton{
+
+}
