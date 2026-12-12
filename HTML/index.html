@@ -7,6 +7,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../CSS/Main/Body.css">
+    <link rel="stylesheet" href="../CSS/individuel/NovaPass.css">
     <script src="../JAVASCRIPT/script.js" defer></script>
     <title>Movie hehe</title>
 </head>
@@ -25,7 +26,6 @@
                 <section id="upgrid_left">
                     <a id="logo">
                         <img src="../images/logo CineNova.webp">
-                        <span>CineNova</span>
                     </a>
 
 
@@ -35,17 +35,33 @@
                 </section>
 
                 <section id="upgrid_right">
-                    <a>
+                    <a id="button_NovaPass">
+                        <span>🎟️</span>
                         <span>NovaPass</span>
                     </a>
 
                     <a>
+                        <span>👤</span>
                         <span>Compte</span>
                     </a>
+
+                    <a id="buttonVedette">
+                        <span>🔥</span>
+                        <span>Vedette</span>
+                    </a>
+
                     <a>
+                        <span>✉️</span>
+                        <span>Contact</span>
+                    </a>
+
+                    <a>
+                        <span>🌐</span>
                         <span>langue</span>
                     </a>
+
                     <a>
+                        <span>☀️</span>
                         <span>light</span>
                     </a>
                 </section>
@@ -56,16 +72,40 @@
             <section id="downgrid">
 
                 <a>
-                    <span>Type</span>
+                    <span>Tous les films</span>
                 </a>
 
                 <a>
-                    <span>Vedette</span>
+                    <span>#comédie</span>
                 </a>
 
                 <a>
-                    <span>Contact</span>
+                    <span>#thriller</span>
                 </a>
+
+                <a>
+                    <span>#Aventure</span>
+                </a>
+
+                <a>
+                    <span>#action</span>
+                </a>
+
+                <a>
+                    <span>#Horreur</span>
+                </a>
+
+                <a>
+                    <span>#automobiles </span>
+                </a>
+
+                <a>
+                    <span>À venir</span>
+                </a>
+
+                
+
+                
 
 
 
@@ -79,46 +119,66 @@
     </header>
 
 
+        
 
 
 
 
+    <div id="menu_principale">
+        <section id="Summary">
+            <div id="NewBG">
+                <h1 class="cinema-nom">Le CINÉNOVA</h1>
+                <h2><span style="color: #E10600;">★★★★★ </span>(4.8/5)</h2>
+                <h3>Bienvenue chez CineNova : le grand écran, enfin près de chez vous.</h3>
+                <h3>Né de l'envie de dynamiser notre village et les communes alentours, </h3>
+                <h3>CineNova offre aux jeunes et aux cinéphiles un accès direct aux grands films </h3>
+                <h3>sans avoir à faire de longs trajets. Dans la salle, l'ambiance est à la fois</h3> 
+                <h3>moderne et conviviale : un écran immersif, un bon son et l'énergie d'un lieu pensé </h3>
+                <h3>pour vivre de vraies soirées ciné entre amis.</h3>
 
+                <hr class="ligne_horinzontal">
 
-
-
-
-
-    <section id="Summary">
-        <div id="NewBG">
-            <h1 class="cinema-nom">Le CINÉNOVA</h1>
-            <h2><span style="color: #E10600;">★★★★★ </span>(4.8/5)</h2>
-            <h3>Bienvenue chez CineNova : le grand écran, enfin près de chez vous.</h3>
-            <h3>Né de l'envie de dynamiser notre village et les communes alentours, </h3>
-            <h3>CineNova offre aux jeunes et aux cinéphiles un accès direct aux grands films </h3>
-            <h3>sans avoir à faire de longs trajets. Dans la salle, l'ambiance est à la fois</h3> 
-            <h3>moderne et conviviale : un écran immersif, un bon son et l'énergie d'un lieu pensé </h3>
-            <h3>pour vivre de vraies soirées ciné entre amis.</h3>
-
-            <hr class="ligne_horinzontal">
-
-            <section id="titres">
-                <h1>✨<span class="titres_blanc">À L'AFFICHE </span> CETTE SEMAINE</h1>
-            </section>
-        </div>
-
-        <section id="films-disponibles">
-            <div class="slider-3d-wrapper">
-                <button type="button" id="previous_movie">&#10094;</button>
-
-                <div id="track"></div>
-
-                <button type="button" id="next_movie">&#10095;</button>
+                <section id="titres">
+                    <h1>✨<span class="titres_blanc">À L'AFFICHE </span> CETTE SEMAINE</h1>
+                </section>
             </div>
 
-            <div id="dots"></div>
+            <section id="films-disponibles">
+                <div class="slider-3d-wrapper">
+                    <button type="button" id="previous_movie">&#10094;</button>
+
+                    <div id="track"></div>
+
+                    <button type="button" id="next_movie">&#10095;</button>
+                </div>
+
+                <div id="dots"></div>
+            </section>
         </section>
-    </section>
+
+
+
+
+
+        <hr class="ligne_horinzontal">
+        <section id="titre1">
+            <div>
+                <h2>✨<span class="titres_blanc">🔥 FILMS </span> TENDANCES</h2>
+            </div>
+            <div>
+                <button class="button1" id="btn-tous-films">Tous les films</button>
+                <button class="button1" id="btn-a-venir">À venir</button>
+            </div>
+                
+        </section>    
+        <section id="films-tendances">
+
+        </section>
+    </div>
+
+  
+    <section id="Menu_NovaPass" style="display: none;"></section>
+    <script src="../JAVASCRIPT/NovaPass.js" defer></script>
 
 
 
@@ -128,26 +188,6 @@
 
 
 
-
-
-
-
-
-
-    <hr class="ligne_horinzontal">
-    <section id="titre1">
-        <div>
-            <h2>✨<span class="titres_blanc">🔥 FILMS </span> TENDANCES</h2>
-        </div>
-        <div>
-            <button class="button1" id="btn-tous-films">Tous les films</button>
-            <button class="button1" id="btn-a-venir">À venir</button>
-        </div>
-            
-    </section>    
-    <section id="films-tendances">
-
-    </section>
 
 
 

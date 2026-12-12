@@ -306,6 +306,8 @@ document.getElementById("btn-a-venir")?.addEventListener("click", () => {
 const NouveauTitre = document.querySelector("#titre1 h2")
 const ButtonTousLesFilms = document.getElementById("btn-tous-films");
 const buttonAVenir = document.getElementById("btn-a-venir");
+const buttonVedette = document.getElementById("buttonVedette"); 
+const Summarytext = document.getElementById("Summary");
 
 const TITRE_TENDANCES = '✨<span class="titres_blanc">🔥 FILMS </span> TENDANCES';
 const TITRE_TOUS_FILMS = '🎬<span class="titres_blanc"> TOUS LES </span> FILMS';
@@ -333,3 +335,21 @@ buttonAVenir?.addEventListener("click", () =>{
     if (ButtonTousLesFilms) ButtonTousLesFilms.textContent= "Tous les films";
     changerButton(buttonAVenir,"À venir", "Films tendances", IDS_Films_A_VENIR, IDS_FILMS_TENDANCES_Grille,TITRE_A_VENIR);
 });
+
+buttonVedette?.addEventListener("click", () => {
+    if (typeof retourAccueil === "function") retourAccueil();
+    if (Summarytext) Summarytext.style.display = "none";
+
+    if (ButtonTousLesFilms) ButtonTousLesFilms.textContent = "Tous les films";
+    if (buttonAVenir) buttonAVenir.textContent = "À venir";
+    if (NouveauTitre) NouveauTitre.innerHTML = TITRE_TENDANCES;
+    chargerNouveauGrid(IDS_FILMS_TENDANCES_Grille);
+});
+
+
+
+
+
+
+
+

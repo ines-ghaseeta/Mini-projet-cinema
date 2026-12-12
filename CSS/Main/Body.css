@@ -67,17 +67,9 @@ section {
 
 
 
-
-
-
-
-
-
-
-
-
-
-
+/* 
+pour mon "A affiche de la semaine css"
+*/
 .slider-3d-wrapper {
     position: relative;
     display: flex;
@@ -220,3 +212,6 @@ section {
     padding: 8px 10px;
     text-align: center;
 }
+
+
+
