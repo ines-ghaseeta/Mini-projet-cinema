@@ -5,8 +5,44 @@
     box-sizing: border-box;
 }
 
-:root{
-    background-color: #0B0B0D;
+:root {
+    --bg-main: #0B0B0D;
+    --bg-card: #14161D;
+    --text-main: #ffffff;
+    --text-muted: #cbd5e1;
+    --border-color: rgba(255, 255, 255, 0.2);
+}
+
+html[data-theme="light"] {
+    --bg-main: #f9fafb;
+    --bg-card: #ffffff;
+    --text-main: #111827;
+    --text-muted: #374151;
+    --border-color: #d1d5db;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.titres_blanc {
+    color: var(--text-main);
+}
+
+.card,
+.card-tendance {
+    background: var(--bg-card);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+}
+
+.card-year,
+.cardtendance-info {
+    color: var(--text-main);
 }
 
 body {

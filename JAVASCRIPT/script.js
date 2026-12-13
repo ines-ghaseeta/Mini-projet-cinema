@@ -1,3 +1,37 @@
+//Pour changer de themes de films
+const themeButton = document.getElementById("themes");
+const root = document.documentElement;
+
+if (localStorage.getItem("theme") === "light") {
+    root.setAttribute("data-theme", "light");
+    if (themeButton) themeButton.textContent = "☀️";
+} else {
+    if (themeButton) themeButton.textContent = "🌙";
+}
+
+themeButton?.addEventListener("click", function () {
+    const estClair = root.getAttribute("data-theme") === "light";
+
+    if (estClair) {
+        root.removeAttribute("data-theme");
+        themeButton.textContent = "🌙";
+        localStorage.setItem("theme", "dark");
+    } else {
+        root.setAttribute("data-theme", "light");
+        themeButton.textContent = "☀️";
+        localStorage.setItem("theme", "light");
+    }
+});
+
+
+
+
+
+
+
+
+
+
 const API_KEY = "da1b16ec";
 const track = document.getElementById("track");
 const dots = document.getElementById("dots");
@@ -308,6 +342,9 @@ const ButtonTousLesFilms = document.getElementById("btn-tous-films");
 const buttonAVenir = document.getElementById("btn-a-venir");
 const buttonVedette = document.getElementById("buttonVedette"); 
 const Summarytext = document.getElementById("Summary");
+const TousLesFilms = document.getElementById("Tous_les_films");
+const AVenir = document.getElementById("A_Venir");
+
 
 const TITRE_TENDANCES = '✨<span class="titres_blanc">🔥 FILMS </span> TENDANCES';
 const TITRE_TOUS_FILMS = '🎬<span class="titres_blanc"> TOUS LES </span> FILMS';
@@ -347,9 +384,25 @@ buttonVedette?.addEventListener("click", () => {
 });
 
 
+TousLesFilms?.addEventListener("click", () => {
+    if (typeof retourAccueil === "function") retourAccueil();
+    if (Summarytext) Summarytext.style.display = "none";
 
+    if (ButtonTousLesFilms) ButtonTousLesFilms.textContent = "Tous les films";
+    if (buttonAVenir) buttonAVenir.textContent = "À venir";
+    if (NouveauTitre) NouveauTitre.innerHTML = TITRE_TOUS_FILMS;
+    chargerNouveauGrid(IDS_TOUS_les_FILMS);
+});
 
+AVenir?.addEventListener("click", () => {
+    if (typeof retourAccueil === "function") retourAccueil();
+    if (Summarytext) Summarytext.style.display = "none";
 
+    if (ButtonTousLesFilms) ButtonTousLesFilms.textContent = "Tous les films";
+    if (buttonAVenir) buttonAVenir.textContent = "À venir";
+    if (NouveauTitre) NouveauTitre.innerHTML = TITRE_A_VENIR;
+    chargerNouveauGrid(IDS_Films_A_VENIR);
+});
 
 
 

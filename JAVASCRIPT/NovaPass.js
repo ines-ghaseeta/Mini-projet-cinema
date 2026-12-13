@@ -4,7 +4,14 @@ const buttonNova = document.getElementById("button_NovaPass");
 const logoAccueil = document.getElementById("logo");
 const summaryAccueil = document.getElementById("Summary");
 
+
 function afficherSection(htmlContenu) {
+    const pageContact = document.getElementById("Menu_Contact");
+    if (pageContact) {
+        pageContact.style.display = "none";
+        pageContact.innerHTML = "";
+    }
+
     pageprincipale.style.display = "none";
     pageNovaPass.style.display = "block";
     pageNovaPass.innerHTML = htmlContenu;
@@ -12,15 +19,23 @@ function afficherSection(htmlContenu) {
 
 function retourAccueil() {
     if (summaryAccueil) summaryAccueil.style.display = "";
+
     pageNovaPass.style.display = "none";
     pageNovaPass.innerHTML = "";
+
+    const pageContact = document.getElementById("Menu_Contact");
+    if (pageContact) {
+        pageContact.style.display = "none";
+        pageContact.innerHTML = "";
+    }
+
     pageprincipale.style.display = "";
 }
 
 buttonNova?.addEventListener("click", () =>{
     afficherSection(`
-        <h2 id = "titres" style="font-size: 2.4rem;">🎟️ Abonnement NovaPass</h2>
-        <p id="titres" style="font-size: 1.6rem;">Choisissez la formule idéale pour vos soirées ciné au CinéNova.</p>
+        <h2 id = "titres" style="font-size: 2.4rem; color: #E10600;">🎟️ Abonnement NovaPass</h2>
+        <p id="titres" style="font-size: 1.6rem; color: #E10600;">Choisissez la formule idéale pour vos soirées ciné au CinéNova.</p>
                 <div id="pass">
             <article class="NovaCard">
                 <div>
