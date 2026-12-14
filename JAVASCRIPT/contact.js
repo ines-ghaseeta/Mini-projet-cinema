@@ -53,7 +53,7 @@ buttonContact?.addEventListener("click", () => {
 
             <section class="infos_contact">
                 <div class="carte_info">
-                    <h3>Nos Coordonnées</h3>
+                    <h3 style="color: black;">Nos Coordonnées</h3>
                     <p><strong>Adresse :</strong> Beau Bassin-Rose Hill, Île Maurice</p>
                     <p><strong>Téléphone :</strong> +230 123 4567</p>
                     <p><strong>Email :</strong> ines.ghaseeta@supinfo.com</p>

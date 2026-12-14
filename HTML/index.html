@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="../CSS/individuel/NovaPass.css">
     <link rel="stylesheet" href="../CSS/individuel/Contact.css">
     <script src="../JAVASCRIPT/script.js" defer></script>
+    <script src="../JAVASCRIPT/lang.js" defer></script>
     <title>Movie hehe</title>
 </head>
 
@@ -43,22 +44,22 @@
 
                     <a>
                         <span>👤</span>
-                        <span>Compte</span>
+                        <span data-i18n="nav_compte">Compte</span>
                     </a>
 
                     <a id="buttonVedette">
                         <span>🔥</span>
-                        <span>Vedette</span>
+                        <span data-i18n="nav_vedette">Vedette</span>
                     </a>
 
                     <a id="button_Contact">
                         <span>✉️</span>
-                        <span>Contact</span>
+                        <span data-i18n="nav_contact">Contact</span>
                     </a>
 
-                    <a>
+                    <a id="button_langue">
                         <span>🌐</span>
-                        <span>langue</span>
+                        <span>Eng</span>
                     </a>
 
                     <a>
@@ -72,35 +73,35 @@
             <section id="downgrid">
 
                 <a id="Tous_les_films">
-                    <span>Tous les films</span>
+                    <span data-i18n="nav_films">Tous les films</span>
                 </a>
 
                 <a>
-                    <span>#comédie</span>
+                    <span data-i18n="nav_comedie">#comédie</span>
                 </a>
 
                 <a>
-                    <span>#thriller</span>
+                    <span data-i18n="nav_thriller">#thriller</span>
                 </a>
 
                 <a>
-                    <span>#Aventure</span>
+                    <span data-i18n="nav_adventure">#Aventure</span>
                 </a>
 
                 <a>
-                    <span>#action</span>
+                    <span data-i18n="nav_action">#action</span>
                 </a>
 
                 <a>
-                    <span>#Horreur</span>
+                    <span data-i18n="nav_horreur">#Horreur</span>
                 </a>
 
                 <a>
-                    <span>#automobiles </span>
+                    <span data-i18n="nav_automobiles">#automobiles </span>
                 </a>
 
                 <a id="A_Venir">
-                    <span>À venir</span>
+                    <span data-i18n="nav_AVenir">À venir</span>
                 </a>
 
                 
@@ -127,19 +128,19 @@
     <div id="menu_principale">
         <section id="Summary">
             <div id="NewBG">
-                <h1 class="cinema-nom">Le CINÉNOVA</h1>
+                <h1 data-i18n="translate_Le" class="cinema-nom">Le CINÉNOVA</h1>
                 <h2><span style="color: #E10600;">★★★★★ </span>(4.8/5)</h2>
-                <h3>Bienvenue chez CineNova : le grand écran, enfin près de chez vous.</h3>
-                <h3>Né de l'envie de dynamiser notre village et les communes alentours, </h3>
-                <h3>CineNova offre aux jeunes et aux cinéphiles un accès direct aux grands films </h3>
-                <h3>sans avoir à faire de longs trajets. Dans la salle, l'ambiance est à la fois</h3> 
-                <h3>moderne et conviviale : un écran immersif, un bon son et l'énergie d'un lieu pensé </h3>
-                <h3>pour vivre de vraies soirées ciné entre amis.</h3>
+                <h3 data-i18n="translate_text1">Bienvenue chez CineNova : le grand écran, enfin près de chez vous.</h3>
+                <h3 data-i18n="translate_texte2">Né de l'envie de dynamiser notre village et les communes alentours, </h3>
+                <h3 data-i18n="translate_texte3">CineNova offre aux jeunes et aux cinéphiles un accès direct aux grands films </h3>
+                <h3 data-i18n="translate_texte4">sans avoir à faire de longs trajets. Dans la salle, l'ambiance est à la fois</h3> 
+                <h3 data-i18n="translate_texte5">moderne et conviviale : un écran immersif, un bon son et l'énergie d'un lieu pensé </h3>
+                <h3 data-i18n="translate_texte6">pour vivre de vraies soirées ciné entre amis.</h3>
 
                 <hr class="ligne_horinzontal">
 
                 <section id="titres">
-                    <h1>✨<span class="titres_blanc">À L'AFFICHE </span> CETTE SEMAINE</h1>
+                    <h1 data-i18n="translate_titre1">✨<span class="titres_blanc">À L'AFFICHE </span> CETTE SEMAINE</h1>
                 </section>
             </div>
 
@@ -163,11 +164,11 @@
         <hr class="ligne_horinzontal">
         <section id="titre1">
             <div>
-                <h2>✨<span class="titres_blanc">🔥 FILMS </span> TENDANCES</h2>
+                <h2 data-i18n="translate_titre2">✨<span class="titres_blanc">🔥 FILMS </span> TENDANCES</h2>
             </div>
             <div>
-                <button class="button1" id="btn-tous-films">Tous les films</button>
-                <button class="button1" id="btn-a-venir">À venir</button>
+                <button data-i18n="buttonfilms" class="button1" id="btn-tous-films">Tous les films</button>
+                <button  data-i18n="buttonAVenir" class="button1" id="btn-a-venir">À venir</button>
             </div>
                 
         </section>    
@@ -203,17 +204,18 @@
                     <img src="../images/logo CineNova.webp"> 
                     <h3>CINÉNOVA</h3>
                 </div>
-                <h1>Le spectacle continue.</h1>
-                <h2>Restez informé des nouvelles sorties, avant-premières</h2>
-                <h2> et offres exclusives qui arrivent chez CinéNova.</h2>
+                <h1 data-i18n="translate_footer1">Le spectacle continue.</h1>
+                <h2 data-i18n="translate_footer2">Restez informé des nouvelles sorties, avant-premières</h2>
+                <h2 data-i18n="translate_footer3">Restez informé des nouvelles sorties, avant-premières</h2>
+                <h2 data-i18n="translate_footer4"> et offres exclusives qui arrivent chez CinéNova.</h2>
             </diV>
 
             <div id="suscribe">
-                <h2>Abonnez-vous au NovaPass</h2>
+                <h2 data-i18n="translate_footer5">Abonnez-vous au NovaCompte</h2>
 
                 <input type="email" placeholder="Votre adresse e-mail">
                 <br>
-                <button>REJOINDRE CINÉNOVA</button>
+                <button data-i18n="translate_footer6">REJOINDRE CINÉNOVA</button>
             </div>
 
         </section>
@@ -222,26 +224,26 @@
         <div class="footer">
 
             <section>
-                <h4>🎬 BESOIN D'AIDE ?</h4>
-                <h4>Une question ? Notre équipe est là pour vous.</h4>
+                <h4 data-i18n="translate_footer7">🎬 BESOIN D'AIDE ?</h4>
+                <h4 data-i18n="translate_footer8">Une question ? Notre équipe est là pour vous.</h4>
             </section>
 
             <section>
-                <h4>📞 CONTACTEZ-NOUS</h4>
-                <h4>arlons cinéma, parlons CinéNova.</h4>
-                <h4>+230 5837 478 3782</h4>
+                <h4 data-i18n="translate_footer9">📞 CONTACTEZ-NOUS</h4>
+                <h4 data-i18n="translate_footer10">arlons cinéma, parlons CinéNova.</h4>
+                <h4 data-i18n="translate_footer11">+230 5837 478 3782</h4>
             </section>
 
             <section>
-                <h4>✉ ÉCRIVEZ-NOUS</h4>
-                <h4>Une demande ? Envoyez-nous un message.</h4>
-                <h4>gaming@requiem.mu</h4>
+                <h4 data-i18n="translate_footer12">✉ ÉCRIVEZ-NOUS</h4>
+                <h4 data-i18n="translate_footer13">Une demande ? Envoyez-nous un message.</h4>
+                <h4 data-i18n="translate_footer14">Cine@Nova.mu</h4>
             </section>
 
             <section>
-                <h4>📍 RETROUVEZ-NOUS</h4>
-                <h4>Votre salle obscure, toujours à portée de main.</h4>
-                <h4>Port-Louis</h4>
+                <h4 data-i18n="translate_footer15">📍 RETROUVEZ-NOUS</h4>
+                <h4 data-i18n="translate_footer16">Votre salle obscure, toujours à portée de main.</h4>
+                <h4 data-i18n="translate_footer17">Port-Louis</h4>
 
                 <iframe
                     src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3745.1656555104855!2d57.505676129059516!3d-20.16882703299002!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x217c50f8d403e10f%3A0x5991d5d36390a10!2s9%20Dauphine%20St%2C%20Port%20Louis!5e0!3m2!1sen!2smu!4v1789717406769!5m2!1sen!2smu"
@@ -250,7 +252,7 @@
             </section>
         </div>
 
-        <h2 style="color: #F8FAFC; text-align: end;">© 2026 CINÉNOVA - Projet étudiant.</h2>
+        <h2 data-i18n="translate_footer18" style="color: #F8FAFC; text-align: end;">© 2026 CINÉNOVA - Projet étudiant.</h2>
 
 
     </footer>
