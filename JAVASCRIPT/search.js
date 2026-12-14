@@ -87,3 +87,8 @@ async function rechercherFilms(terme, page, ajouter) {
         resultat.appendChild(carte);
     });
 }
+bouton.addEventListener("click", () =>{
+    pageActuelle++
+    rechercherFilms(rechercheActuelle, pageActuelle, true)
+    
+})
