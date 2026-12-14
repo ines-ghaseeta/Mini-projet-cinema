@@ -23,6 +23,8 @@ const traductions = {
         translate_texte6: "pour vivre de vraies soirées ciné entre amis.",
         translate_titre1: '✨<span class="titres_blanc">À L\'AFFICHE </span> CETTE SEMAINE',
         translate_titre2: '✨<span class="titres_blanc">🔥 FILMS </span> TENDANCES',
+        buttonfilms: "Tous les films",
+        buttonAVenir: "À venir",
 
         // Footer
         translate_footer1: "Le spectacle continue.",
@@ -42,7 +44,25 @@ const traductions = {
         translate_footer15: "📍 RETROUVEZ-NOUS",
         translate_footer16: "Votre salle obscure, toujours à portée de main.",
         translate_footer17: "Port-Louis",
-        translate_footer18: "© 2026 CINÉNOVA - Projet étudiant."
+        translate_footer18: "© 2026 CINÉNOVA - Projet étudiant.",
+
+        // section contact
+        contact_titre: "Contactez-nous:",
+        contact_nom_label: "Nom complet :",
+        contact_nom_ph: "Votre nom",
+        contact_email_label: "Adresse e-mail :",
+        contact_email_ph: "votre@email.com",
+        contact_sujet_label: "Sujet :",
+        contact_sujet_ph: "Objet de votre message",
+        contact_msg_label: "Message :",
+        contact_msg_ph: "Écrivez votre message...",
+        contact_envoyer: "Envoyer",
+        contact_coords_titre: "Nos Coordonnées",
+        contact_adresse: "Adresse : Beau Bassin-Rose Hill, Île Maurice",
+        contact_tel: "Téléphone : +230 123 4567",
+        contact_email_info: "Email : ines.ghaseeta@supinfo.com",
+        contact_horaires: "Horaires : Lun - Ven : 09h00 - 17h00",
+        contact_retour: "Retour aux films",
     },
     en: {
         // Header
@@ -89,10 +109,27 @@ const traductions = {
         translate_footer15: "📍 FIND US",
         translate_footer16: "Your cinema, always within reach.",
         translate_footer17: "Port-Louis",
-        translate_footer18: "© 2026 CINÉNOVA - Student project."
+        translate_footer18: "© 2026 CINÉNOVA - Student project.",
+
+        // section contact
+        contact_titre: "Contact us:",
+        contact_nom_label: "Full name:",
+        contact_nom_ph: "Your name",
+        contact_email_label: "Email address:",
+        contact_email_ph: "your@email.com",
+        contact_sujet_label: "Subject:",
+        contact_sujet_ph: "Subject of your message",
+        contact_msg_label: "Message:",
+        contact_msg_ph: "Write your message...",
+        contact_envoyer: "Send",
+        contact_coords_titre: "Our Contact Details",
+        contact_adresse: "Address: Beau Bassin-Rose Hill, Mauritius",
+        contact_tel: "Phone: +230 123 4567",
+        contact_email_info: "Email: ines.ghaseeta@supinfo.com",
+        contact_horaires: "Hours: Mon - Fri: 09:00 - 17:00",
+        contact_retour: "Back to movies",
     }
 };
-
 
 const clesAvecHTML = ["translate_titre1", "translate_titre2"];
 
@@ -117,7 +154,14 @@ function appliquerLangue(langue) {
         }
     });
 
-    // pour changer le button en fr ou eng
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(function (el) {
+        const cle = el.getAttribute("data-i18n-placeholder");
+        const valeur = traductions[langue] && traductions[langue][cle];
+        if (valeur !== undefined) {
+            el.placeholder = valeur;
+        }
+    });
+
     if (texteBoutonLangue) {
         texteBoutonLangue.textContent = langue === "fr" ? "Eng" : "Fr";
     }
@@ -127,10 +171,9 @@ function appliquerLangue(langue) {
     langueActuelle = langue;
 }
 
-
 appliquerLangue(langueActuelle);
 
-// Bascule FR <-> EN au clic
+
 buttonLangue?.addEventListener("click", function () {
     const nouvelleLangue = langueActuelle === "fr" ? "en" : "fr";
     appliquerLangue(nouvelleLangue);
