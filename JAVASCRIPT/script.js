@@ -24,10 +24,15 @@ themeButton?.addEventListener("click", function () {
 });
 
 
-
-
-
-
+const homeSearchInput = document.querySelector('#searchBar input[type="search"]');
+if (homeSearchInput){
+    homeSearchInput.addEventListener('input', (event)=>{
+        const query = event.target.value.trim();
+        if (query.length >= 1) {
+            window.location.href = `search.html?q=${encodeURIComponent(query)}`;
+        }
+    })
+}
 
 
 
