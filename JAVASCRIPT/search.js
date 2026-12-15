@@ -1,94 +1,161 @@
-const recherche = document.getElementById("rechercher");
-const message = document.getElementById("message");
-const resultat = document.getElementById("resultat");
-const bouton = document.getElementById("bouton");
-const API_KEY = "da1b16ec";
+const API_KEY = 'da1b16ec';
+const BASE_URL = 'https://www.omdbapi.com/';
+const FALLBACK_POSTER = 'https://via.placeholder.com/300x450?text=Poster+Indisponible';
 
-let rechercheActuelle = "";
-let pageActuelle = 1;
-let totalResultats = 0;
-let timer = null;
+const searchInput = document.getElementById('barre_de_recherche');
+const resultsContainer = document.getElementById('Resultat_recherche');
+const loadMoreBtn = document.getElementById('Charger_plus');
+const resultsCountSpan = document.getElementById('nombre_resultats');
 
-recherche.addEventListener("input", () =>{ 
-    const texte = recherche.value.trim();
-    if (texte.length < 2){
-        clearTimeout(timer)
-        resultat.innerHTML = ""
-        bouton.style.display = "none"
-        message.textContent = "Taper au moin 2 caractères"
-        return 
-    }
+let currentQuery = '';
+let currentPage = 1;
+let totalResults = 0;
+let debounceTimer = null;
 
-    else{
-        clearTimeout(timer)
-        timer = setTimeout(() =>{
-        rechercheActuelle = texte
-        pageActuelle = 1
-        totalResultats = 0
-        rechercherFilms(rechercheActuelle, pageActuelle,false)
-        }, 300)
-    }
-})
-
-async function rechercherFilms(terme, page, ajouter) {
-    const url = `https://www.omdbapi.com/?apikey=${API_KEY}&s=${encodeURIComponent(terme)}&page=${page}`
-    try{
-        const reponse = await fetch(url)
-        const data = await reponse.json()
-        if (data.Response == "True"){
-            totalResultats = Number(data.totalResults);
-            message.textContent = `${totalResultats} résultats trouvés`
-            afficherFilms(data.Search, ajouter)
-            if(resultat.children.length < totalResultats){
-                bouton.style.display = "block"
-            }
-            else{
-                bouton.style.display = "none"
-            }
-        }
-        else{
-            if(data.Response === "False"){
-                message.textContent = "Aucun résultats"
-                if(!ajouter){
-                    resultat.innerHTML = ""
-                    bouton.style.display = "none"
-                }
-            }
-            else{
-                message.textContent = "Erreur"
-            }
-        }
-    }
-    catch(Erreur){
-        message.textContent = "Erreur de connection"
-        bouton.style.display = "none"
-    }
-    
+async function fetchMovies(query, page = 1) {
+    const url = `${BASE_URL}?apikey=${API_KEY}&s=${encodeURIComponent(query)}&type=movie&page=${page}`;
+    const response = await fetch(url);
+    return await response.json();
 }
 
- function afficherFilms(films, ajouter){
-    if(!ajouter){
-        resultat.innerHTML = ""
+// Création d'une carte résultat : Poster + Titre + Lien vers movie.html
+function createMovieCard(movie) {
+    const posterSrc = movie.Poster && movie.Poster !== 'N/A' ? movie.Poster : FALLBACK_POSTER;
+
+    const card = document.createElement('article');
+    card.className = 'movie-result-card';
+
+    card.innerHTML = `
+        <img src="${posterSrc}" alt="Affiche de ${movie.Title}" loading="lazy">
+        <div class="movie-result-info">
+            <div>
+                <h3>${movie.Title}</h3>
+                <p class="movie-result-year">${movie.Year}</p>
+            </div>
+            <a href="movie.html?id=${movie.imdbID}" class="btn-en-savoir-plus">
+                En savoir plus
+            </a>
+        </div>
+    `;
+
+    return card;
+}
+
+// Affichage les carte
+function renderMovies(movies, append = false) {
+    if (!append) {
+        resultsContainer.innerHTML = '';
     }
-
-    films.forEach((film) => {
-        const carte = document.createElement("div")
-        carte.classList.add("carte-film");
-
-        const affiche = film.Poster !== "N/A"
-            ? `<img src="${film.Poster}" alt="${film.Title}">`
-            : `<p> Pas d'affiche</p>`
-
-        carte.innerHTML = `
-        ${affiche}
-        <h3>${film.Title}</h3>
-        <p>${film.Year}</p>`;
-
-        resultat.appendChild(carte);
+    movies.forEach((movie) => {
+        resultsContainer.appendChild(createMovieCard(movie));
     });
 }
-bouton.addEventListener("click", () =>{
-    pageActuelle++
-    rechercherFilms(rechercheActuelle, pageActuelle, true)
-    
-})
+
+// Lancement de la recherche en temps réel
+async function handleSearch(query) {
+    const trimmedQuery = query.trim();
+
+    if (trimmedQuery.length < 2) {
+        resultsContainer.innerHTML = '';
+        loadMoreBtn.style.display = 'none';
+        return;
+    }
+
+    currentQuery = trimmedQuery;
+    currentPage = 1;
+
+    try {
+        const data = await fetchMovies(currentQuery, currentPage);
+
+        if (data.Response === 'True') {
+            totalResults = parseInt(data.totalResults, 10);
+            if (resultsCountSpan) resultsCountSpan.textContent = `(${totalResults})`;
+            renderMovies(data.Search, false);
+
+            const displayedCount = resultsContainer.children.length;
+            loadMoreBtn.style.display = displayedCount < totalResults ? 'inline-block' : 'none';
+        } else {
+            resultsContainer.innerHTML = '<p style="grid-column: 1/-1; text-align: center;">Aucun film trouvé.</p>';
+            if (resultsCountSpan) resultsCountSpan.textContent = '(0)';
+            loadMoreBtn.style.display = 'none';
+        }
+    } catch (error) {
+        console.error('Erreur API OMDb :', error);
+        loadMoreBtn.style.display = 'none';
+    }
+}
+
+// Écouteur temps réel
+searchInput.addEventListener('input', (event) => {
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(() => {
+        handleSearch(event.target.value);
+    }, 350);
+});
+
+// Pas de rechargement 
+searchInput.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter') {
+        event.preventDefault();
+        clearTimeout(debounceTimer);
+        handleSearch(searchInput.value);
+    }
+});
+
+// Bouton "Charger plus de résultats"
+loadMoreBtn.addEventListener('click', async () => {
+    currentPage += 1;
+    loadMoreBtn.disabled = true;
+    loadMoreBtn.textContent = 'Chargement...';
+
+    try {
+        const data = await fetchMovies(currentQuery, currentPage);
+        if (data.Response === 'True') {
+            renderMovies(data.Search, true);
+            const displayedCount = resultsContainer.children.length;
+            loadMoreBtn.style.display = displayedCount < totalResults ? 'inline-block' : 'none';
+        }
+    } catch (error) {
+        console.error('Erreur pagination :', error);
+    } finally {
+        loadMoreBtn.disabled = false;
+        loadMoreBtn.textContent = 'Charger plus de résultats';
+    }
+});
+
+// Récupération automatique du mot tapé 
+window.addEventListener('DOMContentLoaded', () => {
+    const params = new URLSearchParams(window.location.search);
+    const initialQuery = params.get('q');
+
+    if (initialQuery) {
+        searchInput.value = initialQuery;
+        searchInput.focus();
+        searchInput.setSelectionRange(initialQuery.length, initialQuery.length);
+        handleSearch(initialQuery);
+    }
+});
+
+const themeButton = document.getElementById("themes");
+const root = document.documentElement;
+
+if (localStorage.getItem("theme") === "light") {
+    root.setAttribute("data-theme", "light");
+    if (themeButton) themeButton.textContent = "☀️";
+} else {
+    if (themeButton) themeButton.textContent = "🌙";
+}
+
+themeButton?.addEventListener("click", function () {
+    const estClair = root.getAttribute("data-theme") === "light";
+
+    if (estClair) {
+        root.removeAttribute("data-theme");
+        themeButton.textContent = "🌙";
+        localStorage.setItem("theme", "dark");
+    } else {
+        root.setAttribute("data-theme", "light");
+        themeButton.textContent = "☀️";
+        localStorage.setItem("theme", "light");
+    }
+});
