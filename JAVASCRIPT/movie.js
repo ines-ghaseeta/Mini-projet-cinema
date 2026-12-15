@@ -109,7 +109,6 @@ movieDetailsContainer.innerHTML = `
                     <span class="badge-info">📅 ${films.Year !== 'N/A' ? films.Year : 'Année inconnue'}</span>
                     <span class="badge-info">⏱️ ${films.Runtime !== 'N/A' ? films.Runtime : 'Durée N/A'}</span>
                     <span class="badge-info">🎬 ${films.Genre !== 'N/A' ? films.Genre : 'Genre N/A'}</span>
-                    
                 </div>
 
                 <p class="films-plot">${plotText}</p>
