@@ -97,23 +97,23 @@ else {
         Notes = '<p>Aucune note disponible.</p>';
     }
 movieDetailsContainer.innerHTML = `
-        <div class="films-layout">
-            <div class="films-poster-box">
+        <div class="movie-layout">
+            <div class="movie-poster-box">
                 <img src="${Poster}" alt="Affiche de ${films.Title}">
             </div>
 
-            <div class="films-info-box">
+            <div class="movie-info-box">
                 <h1>${films.Title}</h1>
 
-                <div class="films-badges">
+                <div class="movie-badges">
                     <span class="badge-info">📅 ${films.Year !== 'N/A' ? films.Year : 'Année inconnue'}</span>
                     <span class="badge-info">⏱️ ${films.Runtime !== 'N/A' ? films.Runtime : 'Durée N/A'}</span>
                     <span class="badge-info">🎬 ${films.Genre !== 'N/A' ? films.Genre : 'Genre N/A'}</span>
                 </div>
 
-                <p class="films-plot">${plotText}</p>
+                <p class="movie-plot" >${plotText}</p>
 
-                <div class="films-meta-grid">
+                <div class="movie-meta-grid">
                     <div class="meta-item">
                         <span class="meta-label">Réalisateur</span>
                         <span class="meta-value">${films.Director !== 'N/A' ? films.Director : 'Non renseigné'}</span>
