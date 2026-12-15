@@ -77,7 +77,7 @@ function construireSliderFilms(films) {
     dots.innerHTML = "";
 
     films.forEach((film, index) => {
-        const posterUrl = film.Poster !== "N/A" ? film.Poster : "../img/logo-titre.png";
+        const posterUrl = film.Poster !== "N/A" ? film.Poster : "../images/logo CineNova.webp";
 
         // Carte du film avec lien vers movie.html
         track.innerHTML += `
@@ -283,8 +283,6 @@ async function initialiserTendance() {
     
 }
 
-initialiserTendance()
-
 
 
 //ceci sont tous les films 
@@ -327,8 +325,6 @@ async function chargerNouveauGrid(listeId) {
     construireGrilleTendance(tableau);
 }
 
-// Au chargement :
-chargerNouveauGrid(IDS_TOUS_les_FILMS);
 
 // Sur les boutons :
 document.getElementById("btn-tous-films")?.addEventListener("click", () => {
@@ -453,9 +449,11 @@ document.querySelectorAll('#downgrid a[data-category]').forEach((lien) => {
     });
 });
 
-// Si on arrive depuis movie.html ou search.html avec ?cat=... dans l'URL
+// Si on arrive depuis movie.html ou search.html 
 const paramsUrl = new URLSearchParams(window.location.search);
 const catDansUrl = paramsUrl.get('cat');
 if (catDansUrl) {
     afficherCategorie(catDansUrl);
+} else {
+    chargerNouveauGrid(IDS_TOUS_les_FILMS);
 }
