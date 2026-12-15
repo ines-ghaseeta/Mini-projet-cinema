@@ -8,7 +8,7 @@
         <link rel="stylesheet" href="../CSS/Novapass.css">
         <link rel="stylesheet" href="../CSS/Contact.css">
         <link rel="stylesheet" href="../CSS/compte.css">
-        <script src="../JAVASCRIPT/langue.js" defer></script>
+        <script src="../JAVASCRIPT/Novapass.js" defer></script>
         <script src="../JAVASCRIPT/compte.js" defer></script>
         <script src="../JAVASCRIPT/Novapass.js" defer></script>
         <script src="../JAVASCRIPT/Contact.js" defer></script>
@@ -19,7 +19,119 @@
 
     <body>
         <header>
+            <nav class="navbar">
+                <section id="upgrid">
+                    <section id="upgrid_left">
+                        <a id="logo" href="index.html">
+                            <img src="../logo CineNova .webp" alt="Logo CinéNova">
+                        </a>
 
+                        <div id="searchBar">
+                            <input type="search" id="movie_search_input" placeholder="Chercher un film" autocomplete="off">
+                        </div>
+                    </section>
+
+                    <section id="upgrid_right">
+                        <a href="index.html">
+                            <span>🏠</span>
+                            <span>Accueil</span>
+                        </a>
+
+                        <a id="button_NovaPass">
+                            <span>🎟️</span>
+                            <span>NovaPass</span>
+                        </a>
+
+                        <a id="button_Compte">
+                            <span>👤</span>
+                            <span data-i18n="nav_compte">Compte</span>
+                        </a>
+
+                        <a id="buttonVedette" href="index.html">
+                            <span>🔥</span>
+                            <span data-i18n="nav_vedette">Vedette</span>
+                        </a>
+
+                        <a id="button_Contact">
+                            <span>✉️</span>
+                            <span data-i18n="nav_contact">Contact</span>
+                        </a>
+
+                        <a id="button_langue">
+                            <span>🌐</span>
+                            <span>Eng</span>
+                        </a>
+
+                        <a>
+                            <span id="themes">🌙</span>
+                        </a>
+                    </section>
+                </section>
+
+                <section id="downgrid">
+                    <a href="index.html" id="Tous_les_films"><span data-i18n="nav_films">Tous les films</span></a>
+                    <a href="index.html"><span data-i18n="nav_comedie">#comédie</span></a>
+                    <a href="index.html"><span data-i18n="nav_thriller">#thriller</span></a>
+                    <a href="index.html"><span data-i18n="nav_adventure">#Aventure</span></a>
+                    <a href="index.html"><span data-i18n="nav_action">#action</span></a>
+                    <a href="index.html"><span data-i18n="nav_horreur">#Horreur</span></a>
+                    <a href="index.html"><span data-i18n="nav_automobiles">#automobiles</span></a>
+                    <a href="index.html" id="A_Venir"><span data-i18n="nav_AVenir">À venir</span></a>
+                </section>
+            </nav>
         </header>
+        <footer>
+            <br>
+            <section id="Upperfooter">
+                <div id="infofooter">
+                    <div id="logo">
+                        <img src="../logo CineNova .webp" alt="Logo CinéNova">
+                        <h3>CINÉNOVA</h3>
+                    </div>
+                    <h1 data-i18n="translate_footer1">Le spectacle continue.</h1>
+                    <h2 data-i18n="translate_footer2">Restez informé des nouvelles sorties, avant-premières</h2>
+                    <h2 data-i18n="translate_footer4">et offres exclusives qui arrivent chez CinéNova.</h2>
+                </div>
+
+                <div id="suscribe">
+                    <h2 data-i18n="translate_footer5">Abonnez-vous au NovaCompte</h2>
+                    <input type="email" placeholder="Votre adresse e-mail">
+                    <br>
+                    <button data-i18n="translate_footer6">REJOINDRE CINÉNOVA</button>
+                </div>
+            </section>
+
+            <div class="footer">
+                <section>
+                    <h4 data-i18n="translate_footer7">🎬 BESOIN D'AIDE ?</h4>
+                    <h4 data-i18n="translate_footer8">Une question ? Notre équipe est là pour vous.</h4>
+                </section>
+
+                <section>
+                    <h4 data-i18n="translate_footer9">📞 CONTACTEZ-NOUS</h4>
+                    <h4 data-i18n="translate_footer10">Parlons cinéma, parlons CinéNova.</h4>
+                    <h4 data-i18n="translate_footer11">+230 5837 478 3782</h4>
+                </section>
+
+                <section>
+                    <h4 data-i18n="translate_footer12">✉ ÉCRIVEZ-NOUS</h4>
+                    <h4 data-i18n="translate_footer13">Une demande ? Envoyez-nous un message.</h4>
+                    <h4 data-i18n="translate_footer14">Cine@Nova.mu</h4>
+                </section>
+
+                <section>
+                    <h4 data-i18n="translate_footer15">📍 RETROUVEZ-NOUS</h4>
+                    <h4 data-i18n="translate_footer16">Votre salle obscure, toujours à portée de main.</h4>
+                    <h4 data-i18n="translate_footer17">Port-Louis</h4>
+
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3745.1656555104855!2d57.505676129059516!3d-20.16882703299002!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x217c50f8d403e10f%3A0x5991d5d36390a10!2s9%20Dauphine%20St%2C%20Port%20Louis!5e0!3m2!1sen!2smu!4v1789717406769!5m2!1sen!2smu"
+                        width="300" height="200" style="border:0;" allowfullscreen="" loading="lazy"
+                        referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                </section>
+            </div>
+
+            <h2 data-i18n="translate_footer18" style="color: #F8FAFC; text-align: end;">© 2026 CINÉNOVA - Projet étudiant.</h2>
+        </footer>
     </body>
 </html>
