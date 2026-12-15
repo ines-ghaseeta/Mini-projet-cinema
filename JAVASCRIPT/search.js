@@ -53,7 +53,22 @@ function renderMovies(movies, append = false) {
 
 // Lancement de la recherche en temps réel
 async function handleSearch(query) {
+    const mainSection = document.getElementById('menu_principale');
+    const novaPassSection = document.getElementById('Menu_NovaPass');
+    const contactSection = document.getElementById('Menu_Contact');
+
+    if (mainSection) mainSection.style.display = '';
+    if (novaPassSection) {
+        novaPassSection.style.display = 'none';
+        novaPassSection.innerHTML = '';
+    }
+    if (contactSection) {
+        contactSection.style.display = 'none';
+        contactSection.innerHTML = '';
+    }
+    
     const trimmedQuery = query.trim();
+    
 
     if (trimmedQuery.length < 2) {
         resultsContainer.innerHTML = '';
