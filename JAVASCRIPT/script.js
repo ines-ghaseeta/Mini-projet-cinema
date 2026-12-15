@@ -409,5 +409,53 @@ AVenir?.addEventListener("click", () => {
     chargerNouveauGrid(IDS_Films_A_VENIR);
 });
 
+const FILMS_PAR_CATEGORIE = {
+    all: IDS_TOUS_les_FILMS,
+    Comedy: ['tt1119646', 'tt0371746', 'tt2278388', 'tt0107048', 'tt0829482', 'tt1489889'],
+    Thriller: ['tt1375666', 'tt1130884', 'tt6751668', 'tt0114369', 'tt2267998', 'tt0482571'],
+    Adventure: ['tt0816692', 'tt3521164', 'tt0120737', 'tt0325980', 'tt0082971', 'tt2488496'],
+    Action: ['tt0468569', 'tt4154796', 'tt2911666', 'tt1745960', 'tt0133093', 'tt1392190'],
+    Horror: ['tt1457767', 'tt5052448', 'tt1396484', 'tt0081505', 'tt7784604', 'tt0078748'],
+    Cars: ['tt0317219', 'tt0232500', 'tt1979320', 'tt1950186', 'tt3890160', 'tt0463985'],
+    upcoming: IDS_Films_A_VENIR
+};
+const TITRES_CATEGORIES = {
+    all: TITRE_TOUS_FILMS,
+    Comedy: '😂<span class="titres_blanc"> FILMS </span> COMÉDIE',
+    Thriller: '🕵️<span class="titres_blanc"> FILMS </span> THRILLER',
+    Adventure: '🧭<span class="titres_blanc"> FILMS </span> AVENTURE',
+    Action: '💥<span class="titres_blanc"> FILMS </span> ACTION',
+    Horror: '👻<span class="titres_blanc"> FILMS </span> HORREUR',
+    Cars: '🏎️<span class="titres_blanc"> FILMS </span> AUTOMOBILES',
+    upcoming: TITRE_A_VENIR
 
+}
 
+function afficherCategorie(categorie) {
+    const listeIds = FILMS_PAR_CATEGORIE[categorie] || IDS_TOUS_les_FILMS;
+
+    if (typeof retourAccueil === "function") retourAccueil();
+    if (Summarytext) Summarytext.style.display = "none";
+
+    if (ButtonTousLesFilms) ButtonTousLesFilms.textContent = "Tous les films";
+    if (buttonAVenir) buttonAVenir.textContent = "À venir";
+    if (NouveauTitre) NouveauTitre.innerHTML = TITRES_CATEGORIES[categorie] || TITRE_TOUS_FILMS;
+
+    chargerNouveauGrid(listeIds);
+}
+
+// Clic sur les catégories de la barre #downgrid (Comédie, Thriller, Action, etc.)
+document.querySelectorAll('#downgrid a[data-category]').forEach((lien) => {
+    lien.addEventListener('click', (event) => {
+        event.preventDefault();
+        const cat = lien.getAttribute('data-category');
+        afficherCategorie(cat);
+    });
+});
+
+// Si on arrive depuis movie.html ou search.html avec ?cat=... dans l'URL
+const paramsUrl = new URLSearchParams(window.location.search);
+const catDansUrl = paramsUrl.get('cat');
+if (catDansUrl) {
+    afficherCategorie(catDansUrl);
+}
