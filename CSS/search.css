@@ -1,0 +1,39 @@
+
+#barre_de_recherche {
+    width: 20em;
+    max-width: 100%;
+}
+
+#rechercher {
+    width: 100%;
+    padding: 0.4rem 0.8rem;
+    border-radius: 0.4rem;
+    border: none;
+    box-sizing: border-box;
+}
+
+#message {
+
+}
+
+#resultat{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(1fr));
+    gap: 16px;
+}
+
+.carte-film{
+    background-color: #1e1e1e;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.carte-film img{
+    width: 400px;
+    height: 570px;
+    object-fit: cover;
+}
+
+#bouton{
+
+}
